@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NASA WEB</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="./style.css">
+
+</head>
+
+<body>
+
+    <div class="sidebar-overlay" id="overlay" onclick="closeAllMobileMenus()"></div>
+
+    <!-- NEW: Hidden Mobile Search Input -->
+    <div id="mobileSearchOverlay">
+        <div class="search-container" style="width: 100%;">
+            <input type="text" class="search-input" placeholder="Search NASA..." id="mobileSearchInput">
+        </div>
+    </div>
+
+    <!-- Mobile Sidebar -->
+    <div class="mobile-sidebar" id="mobileSidebar">
+        <button class="nav-link" style="width:100%; margin-bottom: 10px; justify-content: space-between;">
+            Explore <span class="caret"></span>
+        </button>
+
+        <div class="mobile-dropdown" id="newsMob">
+            <button class="nav-link" onclick="toggleMobileDropdown('newsMob')"
+                style="width:100%; justify-content: space-between;">
+                News & Events <span class="caret"></span>
+            </button>
+            <div class="mobile-dropdown-content">
+                <a href="#">News Releases</a>
+                <a href="#">Recently Published</a>
+                <a href="#">Blogs</a>
+            </div>
+        </div>
+
+        <div class="mobile-dropdown" id="multiMob" style="margin-top: 10px;">
+            <button class="nav-link" onclick="toggleMobileDropdown('multiMob')"
+                style="width:100%; justify-content: space-between;">
+                Multimedia <span class="caret"></span>
+            </button>
+            <div class="mobile-dropdown-content">
+                <a href="#">Images</a>
+                <a href="#">Videos</a>
+                <a href="#">NASA TV</a>
+            </div>
+        </div>
+
+        <a href="#" class="nav-link live-badge" style="margin-top: 15px;">
+            NASA+ <span class="live-dot">Live</span>
+        </a>
+    </div>
+
+    <nav class="nasa-nav">
+        <div class="nav-left">
+            <button class="nav-link">Explore <span class="caret"></span></button>
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Search">
+            </div>
+        </div>
+
+        <button class="mobile-btn" id="hamburger" onclick="toggleSidebar()">☰</button>
+
+        <div class="nav-center">
+            <a href="#" class="nasa-logo">
+                <img src="https://www.nasa.gov/wp-content/themes/nasa/assets/images/nasa-logo.svg" alt="NASA Logo">
+            </a>
+        </div>
+
+        <div class="nav-right">
+            <div class="dropdown" id="newsDesk">
+                <button class="nav-link" onclick="toggleDropdown('newsDesk')">
+                    News & Events <span class="caret"></span>
+                </button>
+                <div class="dropdown-content">
+                    <div class="dropdown-header">News & Events</div>
+                    <a href="#">News Releases</a>
+                    <a href="#">Recently Published</a>
+                    <a href="#">Blogs</a>
+                </div>
+            </div>
+
+            <div class="dropdown" id="multiDesk">
+                <button class="nav-link" onclick="toggleDropdown('multiDesk')">
+                    Multimedia <span class="caret"></span>
+                </button>
+                <div class="dropdown-content">
+                    <div class="dropdown-header">Multimedia</div>
+                    <a href="#">Images</a>
+                    <a href="#">Videos</a>
+                    <a href="#">NASA TV</a>
+                </div>
+            </div>
+
+            <a href="#" class="nav-link live-badge">
+                NASA+ <span class="live-dot">Live</span>
+            </a>
+        </div>
+
+        <!-- Interactive Search Icon for Mobile -->
+        <button class="mobile-btn mobile-search-icon" onclick="toggleMobileSearch()">🔍</button>
+    </nav>
+
+    <!-- End nav section -->
+
+    <!-- start sec 2 -->
+    <div class="nasa-container">
+        <!-- Live Date Section -->
+        <div class="live-header">
+            <span id="current-date">LIVE Saturday, April 25, 6 p.m. EDT (2200 UTC)</span>
+        </div>
+
+        <!-- Main Content Section -->
+        <div class="content-row">
+            <div class="brand-section">
+                <div class="logo-circle">
+                    <!-- <img src="https://via.placeholder.com/50" alt="Mission Logo"> -->
+                    <img src="./images/sec_2_img1.png" alt="Mission Logo">
+                </div>
+                <h2 class="mission-title">Roscosmos Progress 95</h2>
+            </div>
+
+            <div class="details-section">
+                <p class="mission-desc">
+                    Live launch coverage of the Roscosmos Progress 95 cargo spacecraft to the International Space
+                    Station
+                </p>
+                <button class="red-arrow-btn" aria-label="View Details">
+                    <span class="arrow-icon">→</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- start sec 3 -->
+    <section class="hero">
+        <!-- Background Image/Video Container -->
+        <div class="hero-bg">
+            <img src="./images/hero_sec_img_4.jpg" alt="ISS Space Background">
+        </div>
+
+        <div class="overlay_hero"></div>
+
+        <div class="hero_container">
+            <!-- Main Content -->
+            <div class="hero-content">
+                <h1>Humans in Space</h1>
+                <p>NASA astronauts Jessica Watkins and Luke Delaney, CSA (Canadian Space Agency) astronaut Joshua
+                    Kutryk, and Roscosmos cosmonaut Sergey Teteryatnikov are set to launch no earlier than mid-September
+                    as part of NASA's SpaceX Crew-13 mission.</p>
+                <a href="#" class="btn-main">NASA's SpaceX Crew-13</a>
+            </div>
+
+            <!-- Bottom Navigation -->
+            <div class="hero-footer">
+                <div class="hero_footer-item">
+                    <span class="hero_label">YOUR ORBITING LABORATORY</span>
+                    <a href="#">Space Station Updates <span class="hero_arrow">→</span></a>
+                </div>
+                <div class="hero_footer-item">
+                    <span class="hero_label">CURRENT MISSION</span>
+                    <a href="#">Expedition 74 <span class="hero_arrow">→</span></a>
+                </div>
+                <div class="hero_footer-item">
+                    <span class="hero_label">BENEFITS FOR HUMANITY</span>
+                    <a href="#">Space Station Science <span class="hero_arrow">→</span></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Media Controls -->
+        <div class="hero_media-controls">
+            <div class="hero_thumbnail">
+                <img src="./images/hero_sec_img_1.jpg" alt="Thumbnail">
+            </div>
+            <button id="playPauseBtn" class="pause-btn">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+                </svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- start sec 4 -->
+    <section class="news-container">
+        <!-- Section Header -->
+        <header class="section-header">
+            <h1>Featured News</h1>
+            <a href="#" class="recently-published">Recently Published <span class="arrow">→</span></a>
+        </header>
+
+        <!-- Top Grid: Large Feature Cards -->
+        <div class="main-grid">
+            <!-- Feature 1 -->
+            <article class="card large-card overlay-card">
+                <img src="./images/featured_news_img1.jpg" alt="Astronauts">
+                <div class="card-content">
+                    <span class="tag">BLOG</span>
+                    <p class="read-time">2 MIN READ</p>
+                    <h3>Cargo Mission Launching Saturday as Crew Wraps Week with Research</h3>
+                </div>
+            </article>
+
+            <!-- Feature 2 -->
+            <article class="card large-card overlay-card">
+                <img src="./images/featured_news_img2.jpg" alt="Satellite">
+                <div class="card-content">
+                    <span class="tag">IMAGE ARTICLE</span>
+                    <p class="read-time">2 MIN READ</p>
+                    <h3>NASA Targets Early September for Roman Space Telescope Launch</h3>
+                </div>
+            </article>
+
+            <!-- Sidebar Grid -->
+            <div class="side-grid">
+                <article class="card small-card overlay-card">
+                    <img src="./images/featured_news_img3.jpg" alt="Dragonfly">
+                    <div class="card-content">
+                        <span class="tag">BLOG</span>
+                        <p class="read-time">4 MIN READ</p>
+                        <h3>NASA's Dragonfly Rotorcraft Gets Decked Out, Tested</h3>
+                    </div>
+                </article>
+                <article class="card small-card overlay-card">
+                    <img src="./images/featured_news_img4.jpg" alt="IV Fluid">
+                    <div class="card-content">
+                        <span class="tag">ARTICLE</span>
+                        <p class="read-time">4 MIN READ</p>
+                        <h3>Liquid Lifeline: NASA Tech Could Create IV Fluid In Space</h3>
+                    </div>
+                </article>
+            </div>
+
+        </div>
+
+        <!-- Bottom Grid: Circle Thumbnail List -->
+        <div class="bottom-grid">
+            <div class="list-item">
+                <div class="thumb-circle"><img src="./images/featured_news_circle_img1.jpg" alt="Earth"></div>
+                <div class="list-text">
+                    <p class="read-time">1 MIN READ</p>
+                    <h4>New NASA Views of Earth, From (S)PACE</h4>
+                    <span class="list-tag">ARTICLE</span>
+                </div>
+            </div>
+            <div class="list-item">
+                <div class="thumb-circle"><img src="./images/featured_news_circle_img2.jpg" alt="Mars"></div>
+                <div class="list-text">
+                    <p class="read-time">5 MIN READ</p>
+                    <h4>NASA's Curiosity Finds Organic Molecules Never Seen Before on Mars</h4>
+                    <span class="list-tag">ARTICLE</span>
+                </div>
+            </div>
+            <div class="list-item">
+                <div class="thumb-circle"><img src="./images/featured_news_circle_img5.jpg" alt="Artemis"></div>
+                <div class="list-text">
+                    <p class="read-time">3 MIN READ</p>
+                    <h4>NASA Welcomes Jordan as 63rd Artemis Accords Signatory</h4>
+                    <span class="list-tag">ARTICLE</span>
+                </div>
+            </div>
+            <div class="list-item">
+                <div class="thumb-circle"><img src="./images/featured_news_circle_img4.jpg" alt="Latvia"></div>
+                <div class="list-text">
+                    <p class="read-time">3 MIN READ</p>
+                    <h4>NASA Welcomes Latvia as Newest Artemis Accords Signatory</h4>
+                    <span class="list-tag">NEWS RELEASE</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- start sec 5 -->
+    <section class="hero-section">
+        <div class="content-container">
+            <h1 class="title">Time on Other Worlds</h1>
+            <p class="description">
+                Time is so ubiquitous to our everyday lives that we often just think of it as
+                numbers on a clock face. But what happens when we leave Earth? How do we
+                track time where mornings and evenings don't match a 24-hour cycle? On the
+                latest episode of "Houston We Have a Podcast," hear how NASA plans to
+                keep time on other worlds.
+            </p>
+            <a href="#" class="btn-link">
+                Listen <span class="arrow-icon-section5">→</span>
+            </a>
+        </div>
+
+        <div class="bottom-bar">
+            <a href="#" class="discover-link">
+                Discover More <span class="arrow-icon-section5">→</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- sec 6 -->
+
+    <section class="mission-container">
+        <h2 class="section-title">NASA Missions</h2>
+
+        <div class="mission-grid">
+            <!-- Card 1 -->
+            <a href="#" class="mission-card">
+                <img src="./images/sec6_img1.jpeg" alt="Antenna">
+                <div class="card-content-sec6">
+                    <h3>Communicating with Missions</h3>
+                    <span class="arrow-btn">→</span>
+                </div>
+            </a>
+
+            <!-- Card 2 -->
+            <a href="#" class="mission-card">
+                <img src="./images/sec6_img2.jpeg" alt="Artemis Rocket">
+                <div class="card-content-sec6">
+                    <h3>Artemis</h3>
+                    <span class="arrow-btn">→</span>
+                </div>
+            </a>
+
+            <!-- Card 3 -->
+            <a href="#" class="mission-card">
+                <img src="./images/sec6_img3.jpeg" alt="Satellite">
+                <div class="card-content-sec6">
+                    <h3>Science Missions</h3>
+                    <span class="arrow-btn">→</span>
+                </div>
+            </a>
+
+            <!-- Card 4 -->
+            <a href="#" class="mission-card">
+                <img src="./images/sec6_img4.jpeg" alt="Spaceship">
+                <div class="card-content-sec6">
+                    <h3>Spaceships and Rockets</h3>
+                    <span class="arrow-btn">→</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- sec 7 -->
+
+    <section class="nasa-section">
+        <div class="sec7-container">
+            <!-- Left Side -->
+            <div class="text-side">
+                <p class="eyebrow">TODAY</p>
+                <h1>Image Of The Day</h1>
+
+                <div class="article-details">
+                    <h2>The Day of the Trifid Nebula</h2>
+                    <p>NASA celebrates Hubble's 36th anniversary with a new image of the Trifid Nebula, a star-forming
+                        region it first captured in 1997. The telescope leveraged almost its full operational lifetime
+                        to show us changes in the nebula on human time scales with an improved camera.</p>
+                </div>
+
+                <a href="#" class="cta-link">
+                    Browse Image Archive <span class="arrow-icon-sec7">→</span>
+                </a>
+            </div>
+
+            <!-- Right Side -->
+            <div class="image-side">
+                <div class="image-bg-box">
+                    <!-- Download button is now outside the wrapper so it sits on the BG box -->
+                    <button class="dl-btn" aria-label="Download Image">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                    </button>
+
+                    <div class="img-wrapper">
+                        <img src="./images/sec7_img.jpeg" alt="Trifid Nebula">
+                    </div>
+                </div>
+                <div class="img-footer">
+                    <a href="#" class="view-link">View image <span class="arrow-icon-sec7">→</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- sec 8 -->
+
+    <section class="nasa-gallery">
+        <div class="container-sec8">
+            <h2 class="section-title">More NASA Images</h2>
+
+            <div class="gallery-grid">
+                <!-- Card 1 -->
+                <div class="gallery-card">
+                    <div class="image-composite">
+                        <div class="main-img">
+                            <img src="./images/sec-8-img1.jpeg" alt="Artemis II Splashdown">
+                        </div>
+                        <div class="side-imgs">
+                            <img src="./images/sec-8-img2.jpeg" alt="Detail 1">
+                            <img src="./images/sec-8-img3.jpeg" alt="Detail 2">
+                        </div>
+                    </div>
+                    <div class="card-info">
+                        <h3>Artemis II Splashdown and Recovery Gallery</h3>
+                        <p>70 IMAGES</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="gallery-card">
+                    <div class="image-composite">
+                        <div class="main-img">
+                            <img src="./images/sec-8-img4.jpeg" alt="Lunar Flyby">
+                        </div>
+                        <div class="side-imgs">
+                            <img src="./images/sec-8-img5.jpeg" alt="Detail 3">
+                            <img src="./images/sec-8-img6.jpeg" alt="Detail 4">
+                        </div>
+                    </div>
+                    <div class="card-info">
+                        <h3>Artemis II Lunar Flyby Gallery</h3>
+                        <p>86 IMAGES</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="gallery-card">
+                    <div class="image-composite">
+                        <div class="main-img">
+                            <img src="./images/sec-8-img7.jpeg" alt="Launch Gallery">
+                        </div>
+                        <div class="side-imgs">
+                            <img src="./images/sec-8-img8.jpeg" alt="Detail 5">
+                            <img src="./images/sec-8-img9.jpeg" alt="Detail 6">
+                        </div>
+                    </div>
+                    <div class="card-info">
+                        <h3>Artemis II Launch Gallery</h3>
+                        <p>27 IMAGES &nbsp; 1 VIDEOS</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- sec 9 -->
+    <section class="nasa-newsletter">
+        <div class="content-container-sec9">
+            <h1>Explore the<br>Universe from<br>your Inbox</h1>
+            <p class="description-sec9">
+                Stay up-to-date on the latest news from NASA—from Earth to the Moon, the Solar System and beyond.
+            </p>
+            <p class="privacy-note">
+                We will never share your email address. <a href="#">Privacy Policy</a>
+            </p>
+            <button class="signup-btn" id="signupBtn">
+                Sign Up <span class="arrow-sec9">→</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- sec 10 -->
+
+    <section class="nasa-section">
+        <div class="container-sec10">
+            <!-- Text Content Area -->
+            <div class="content-box">
+                <span class="eyebrow">Freedom 250</span>
+                <h1>NASA Celebrates America’s 250th Birthday</h1>
+                <p class="lead-text">Our spirit of adventure and innovation will raise our nation to new heights.</p>
+                <p class="body-text">
+                    From the earliest days of exploration, to the first steps on the Moon and the missions shaping our
+                    future, NASA represents the spirit of discovery that defines our nation. As the United States
+                    approaches its semiquincentennial, Freedom 250 highlights how innovation, courage, and scientific
+                    leadership have carried America forward — and how NASA continues to expand the frontier for the next
+                    generation.
+                </p>
+                <a href="#" class="learn-more">Learn More <span class="arrow-sec10">→</span></a>
+            </div>
+
+            <!-- Image and Caption Area -->
+            <div class="image-box">
+                <img src="./images/sec-10-img.jpeg" alt="NASA X-59 Aircraft">
+                <div class="caption">
+                    NASA’s X-59 is helping the nation celebrate the 250th anniversary of its independence with an update
+                    to its livery—its official paint job and insignia. The X-59 has sported a Freedom 250 logo on its
+                    engine since its second flight, and it will continue showing off the new detail with every upcoming
+                    test flight.
+                    <br><strong>NASA/Carla Thomas</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- sec 11 -->
+
+    <div class="container-sec11">
+        <h2>More Topics from NASA</h2>
+
+        <div class="topics-grid">
+            <!-- Topic 1 -->
+            <a href="#" class="topic-card">
+                <img src="./images/sec-11-img1.jpeg" alt="Missions" class="card-image">
+                <div class="card-content-sec11">
+                    <h3>Missions</h3>
+                    <div class="arrow-icon-sec11">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />
+                        </svg>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Topic 2 -->
+            <a href="#" class="topic-card">
+                <img src="./images/sec-11-img2.jpeg" alt="Humans in Space" class="card-image">
+                <div class="card-content-sec11">
+                    <h3>Humans In Space</h3>
+                    <div class="arrow-icon-sec11">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />
+                        </svg>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Topic 3 -->
+            <a href="#" class="topic-card">
+                <img src="./images/sec-11-img3.jpeg" alt="Earth" class="card-image">
+                <div class="card-content-sec11">
+                    <h3>Earth</h3>
+                    <div class="arrow-icon-sec11">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />
+                        </svg>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Topic 4 -->
+            <a href="#" class="topic-card">
+                <img src="./images/sec-11-img4.jpeg" alt="Solar System" class="card-image">
+                <div class="card-content-sec11">
+                    <h3>Our Solar System</h3>
+                    <div class="arrow-icon-sec11">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />
+                        </svg>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Topic 5 -->
+            <a href="#" class="topic-card">
+                <img src="./images/sec-11-img5.jpeg" alt="Solar System" class="card-image">
+                <div class="card-content-sec11">
+                    <h3>Universe</h3>
+                    <div class="arrow-icon-sec11">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />
+                        </svg>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Topic 6 -->
+            <a href="#" class="topic-card">
+                <img src="./images/sec6_img3.jpeg" alt="Solar System" class="card-image">
+                <div class="card-content-sec11">
+                    <h3>Science Missions</h3>
+                    <div class="arrow-icon-sec11">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />
+                        </svg>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Topic 7 -->
+            <a href="#" class="topic-card">
+                <img src="./images/sec-11-img6.jpeg" alt="Solar System" class="card-image">
+                <div class="card-content-sec11">
+                    <h3>Aeronautics</h3>
+                    <div class="arrow-icon-sec11">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />
+                        </svg>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Topic 8 -->
+            <a href="#" class="topic-card">
+                <img src="./images/sec-11-img7.jpeg" alt="Solar System" class="card-image">
+                <div class="card-content-sec11">
+                    <h3>Technology</h3>
+                    <div class="arrow-icon-sec11">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />
+                        </svg>
+                    </div>
+                </div>
+            </a>
+            <!-- Add more cards as needed -->
+        </div>
+    </div>
+
+    <!-- footer section -->
+
+    <footer class="nasa-footer">
+        <div class="footer-container">
+            <!-- Top Section -->
+            <div class="footer-top">
+                <!-- Logo & Brand Column -->
+                <div class="brand-column">
+                    <img src="https://www.nasa.gov/wp-content/themes/nasa/assets/images/nasa-logo.svg" alt="NASA Logo"
+                        class="nasa-logo">
+                    <h2 class="agency-title">National Aeronautics and Space Administration</h2>
+                    <p class="mission-text">NASA explores the unknown in air and space, innovates for the benefit of
+                        humanity, and inspires the world through discovery.</p>
+                    <div class="brand-links">
+                        <a href="#" class="bold-link">About NASA's Mission</a>
+                        <a href="#" class="join-us-btn">Join Us <span class="arrow-circle">→</span></a>
+                    </div>
+                </div>
+
+                <!-- Nav Columns -->
+                <div class="nav-column">
+                    <a href="#">Home</a>
+                    <a href="#">News & Events</a>
+                    <a href="#">Multimedia</a>
+                    <a href="#">NASA+ <span class="live-tag">LIVE</span></a>
+                    <a href="#">Missions</a>
+                </div>
+
+                <div class="nav-column">
+                    <a href="#">Humans in Space</a>
+                    <a href="#">Earth</a>
+                    <a href="#">The Solar System</a>
+                    <a href="#">The Universe</a>
+                    <a href="#">Science</a>
+                </div>
+
+                <div class="nav-column">
+                    <a href="#">Aeronautics</a>
+                    <a href="#">Technology</a>
+                    <a href="#">Learning Resources</a>
+                    <a href="#">About NASA</a>
+                    <a href="#">NASA en Español</a>
+                </div>
+
+                <!-- Social Column -->
+                <div class="social-column">
+                    <h3>Follow NASA</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <div class="social-footer-links">
+                        <a href="#">More NASA Social Accounts</a>
+                        <a href="#">NASA Newsletters</a>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="divider">
+
+            <!-- Bottom Legal Links -->
+            <div class="footer-legal">
+                <a href="#">Sitemap</a>
+                <a href="#">For Media</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">FOIA</a>
+                <a href="#">No FEAR Act</a>
+                <a href="#">Office of the IG</a>
+                <a href="#">Budget & Annual Reports</a>
+                <a href="#">Agency Financial Reports</a>
+                <a href="#">Contact NASA</a>
+                <a href="#">Accessibility</a>
+            </div>
+
+            <!-- Meta/Credit Section -->
+            <div class="footer-meta">
+                <p>Page Last Updated: <span>Apr 24, 2026</span></p>
+                <p>Page Editor: <span>Dacia Massengill</span></p>
+                <p>Responsible NASA Official: <span>Abigail Bowman</span></p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+<script src="./app.js"></script>
+
+</html>

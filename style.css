@@ -1,0 +1,1947 @@
+:root {
+    --nasa-red: #ef3e42;
+    --text-gray: #bdbdbd;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /*  background-color: #000; */
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* --- Main Nav Bar --- */
+.nasa-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #000;
+    color: #fff;
+    height: 80px;
+    padding: 0 40px;
+    /* position: fixed; */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 1px solid #222;
+}
+
+.nav-left,
+.nav-right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-right {
+    justify-content: flex-end;
+}
+
+.nav-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.nasa-logo img {
+    height: 50px;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 2px solid transparent;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    background: none;
+    outline: none;
+    white-space: nowrap;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    padding: 8px 16px;
+    border-radius: 4px;
+    width: 220px;
+}
+
+.search-input {
+    background: transparent;
+    border: none;
+    color: white;
+    outline: none;
+    width: 100%;
+    margin-left: 10px;
+    font-size: 14px;
+}
+
+/* --- NEW: Mobile Search Bar Overlay --- */
+#mobileSearchOverlay {
+    display: none;
+    position: fixed;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    background: #000;
+    padding: 20px;
+    z-index: 1001;
+    border-bottom: 1px solid #333;
+}
+
+/* --- Desktop Dropdown Logic --- */
+.dropdown {
+    position: relative;
+}
+
+.dropdown.active .nav-link {
+    border: 2px solid #2e8fff !important;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 60px;
+    right: 0;
+    background-color: #000;
+    min-width: 280px;
+    box-shadow: 0px 15px 30px rgba(0, 0, 0, 0.8);
+    padding: 20px 0;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    z-index: 1001;
+}
+
+.dropdown.active .dropdown-content {
+    display: block;
+}
+
+.dropdown-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px 15px 25px;
+    font-size: 18px;
+    font-weight: bold;
+    border-bottom: 1px solid #222;
+}
+
+.dropdown-content a {
+    color: #ccc;
+    padding: 12px 25px;
+    text-decoration: none;
+    display: block;
+    font-size: 14px;
+}
+
+.caret {
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid white;
+    border-bottom: 2px solid white;
+    transform: rotate(45deg);
+    margin-bottom: 4px;
+    transition: 0.3s;
+}
+
+.dropdown.active .caret,
+.mobile-dropdown.active .caret {
+    transform: rotate(-135deg);
+    margin-bottom: -4px;
+    border-color: #2e8fff;
+}
+
+.live-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: bold;
+}
+
+/* .live-dot { font-size: 12px; border: 1px solid red; padding: 4px; animation: pulse 1.5s infinite; } */
+.live-dot {
+    font-size: 12px;
+    border: 1px solid red;
+    padding: 4px;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* --- Mobile Styles --- */
+.mobile-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 26px;
+    cursor: pointer;
+    z-index: 1002;
+}
+
+.mobile-sidebar {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 300px;
+    height: 100vh;
+    background-color: #000;
+    padding: 100px 15px 20px 15px;
+    transition: 0.3s ease;
+    z-index: 999;
+    border-right: 1px solid #222;
+    overflow-y: auto;
+}
+
+.mobile-sidebar.open {
+    left: 0;
+}
+
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: none;
+    z-index: 998;
+}
+
+.sidebar-overlay.visible {
+    display: block;
+}
+
+.mobile-dropdown-content {
+    display: none;
+    background: #111;
+    margin-top: 5px;
+    border-radius: 4px;
+}
+
+.mobile-dropdown.active .mobile-dropdown-content {
+    display: block;
+}
+
+.mobile-dropdown-content a {
+    color: #ccc;
+    padding: 12px 20px;
+    text-decoration: none;
+    display: block;
+    font-size: 14px;
+}
+
+/* Fix from Screenshot (29): Hide mobile elements on desktop */
+@media (min-width: 1101px) {
+
+    .mobile-sidebar,
+    .sidebar-overlay,
+    #mobileSearchOverlay {
+        display: none !important;
+    }
+}
+
+@media (max-width: 1100px) {
+
+    .nav-left,
+    .nav-right {
+        display: none;
+    }
+
+    .mobile-btn {
+        display: block;
+    }
+
+    .nasa-nav {
+        padding: 0 25px;
+    }
+
+    .nasa-logo img {
+        height: 55px;
+    }
+}
+
+.mobile-search-icon {
+    display: none;
+}
+
+@media (max-width: 1100px) {
+    .mobile-search-icon {
+        display: block;
+    }
+}
+
+/* End Nav Bar */
+
+
+/* sec 2 start */
+
+.nasa-container {
+    /* max-width: 1100px; */
+    width: 100%;
+    /* margin: 0 auto; */
+    margin-top: 30px;
+    /* border-top: 1px solid #e0e0e0; */
+    padding: 0px 50px;
+    padding-top: 20px;
+}
+
+.live-header {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #000;
+    /* margin-bottom: 25px; */
+    margin-bottom: 15px;
+    text-transform: none;
+    /* Matches the image's "LIVE" casing */
+}
+
+.content-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* gap: 40px; */
+    gap: 100px;
+    border-top: 1px solid #e0e0e0;
+    padding-top: 10px;
+}
+
+.brand-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex: 0 0 auto;
+}
+
+.logo-circle {
+    width: 65px;
+    height: 65px;
+    background-color: #000;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo-circle img {
+    /* width: 80%; */
+    width: 100%;
+    height: auto;
+}
+
+.mission-title {
+    font-size: 2.1rem;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+.details-section {
+    display: flex;
+    align-items: center;
+    /* justify-content: space-between; */
+    flex-grow: 1;
+    /* gap: 20px; */
+    gap: 100px;
+}
+
+.mission-desc {
+    font-size: 1.05rem;
+    line-height: 1.4;
+    color: #000;
+    margin: 0;
+    max-width: 500px;
+}
+
+.red-arrow-btn {
+    background-color: #f64137;
+    /* Exact NASA red tint */
+    color: white;
+    border: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.2s;
+    flex-shrink: 0;
+}
+
+.red-arrow-btn:hover {
+    background-color: #d83027;
+}
+
+.arrow-icon {
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+/* Mobile Responsiveness */
+
+@media (max-width: 1012px) {
+    .live-header {
+        text-align: center;
+        padding-right: 50px;
+    }
+
+    .brand-section {
+        /* margin-left: 170px; */
+        margin: auto;
+    }
+
+    .content-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 40px;
+    }
+
+    .details-section {
+        width: 100%;
+        /* justify-content: space-between; */
+        justify-content: center;
+    }
+
+    .mission-desc {
+        text-align: center;
+        padding-left: 50px;
+    }
+}
+
+@media only screen and (max-width:682px) {
+
+    .mission-desc {
+        text-align: justify;
+    }
+}
+
+@media only screen and (max-width:615px) {
+    .mission-title {
+        font-size: 1.8rem;
+    }
+}
+
+@media only screen and (max-width:552px) {
+    .mission-title {
+        font-size: 1.4rem;
+    }
+}
+
+
+/* section 3 */
+
+.hero {
+    position: relative;
+    /* height: 100vh; */
+    min-height: 600px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    margin-top: 30px;
+    color: #fff;
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+}
+
+.hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.overlay_hero {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.2) 50%, rgba(0, 0, 0, 0.4) 100%);
+    z-index: -1;
+}
+
+.hero_container {
+    padding: 0 10% 5% 10%;
+    max-width: 1600px;
+}
+
+/* Typography */
+.hero-content h1 {
+    font-size: clamp(3rem, 8vw, 5rem);
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-width: 600px;
+    margin-bottom: 30px;
+    color: #e0e0e0;
+}
+
+/* Button */
+.btn-main {
+    display: inline-block;
+    background-color: #e03a3e;
+    /* NASA Red */
+    color: white;
+    padding: 15px 30px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: background 0.3s ease;
+}
+
+.btn-main:hover {
+    background-color: #b32d30;
+}
+
+/* Footer Nav */
+.hero-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 80px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    padding-top: 20px;
+    gap: 20px;
+}
+
+.hero_footer-item {
+    flex: 1;
+}
+
+.hero_footer-item .hero_label {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: #ccc;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.hero_footer-item a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+}
+
+.hero_arrow {
+    background-color: #e03a3e;
+    color: white;
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 0.8rem;
+    margin-left: 10px;
+}
+
+/* Media Controls */
+.hero_media-controls {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.hero_thumbnail {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2px solid white;
+    overflow: hidden;
+}
+
+.hero_thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pause-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@media only screen and (max-width:1150px) {
+    .hero_media-controls {
+        bottom: 150px;
+        right: 40px;
+
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        height: 750px;
+    }
+
+    .hero-footer {
+        flex-direction: column;
+    }
+
+    .hero_media-controls {
+        display: none;
+    }
+
+    .hero_container {
+        padding: 0 5% 10% 5%;
+        text-align: center;
+    }
+
+    .hero_footer-item a {
+        justify-content: center;
+
+    }
+
+    .hero-footer {
+        gap: 50px;
+    }
+}
+
+@media (max-width: 444px) {
+    .hero {
+        height: 850px;
+    }
+}
+
+
+/*       sec 4      */
+
+.news-container {
+
+    max-width: 1200px;
+    margin: 80px auto;
+}
+
+/* Header */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.section-header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+}
+
+.recently-published {
+    text-decoration: none;
+    color: #222;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    transition: transform 0.2s;
+}
+
+.arrow {
+    background: #ff3e3e;
+    color: white;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    margin-left: 8px;
+}
+
+/* Updated Main Grid Layout */
+.main-grid {
+    display: grid;
+    /* Column 1 is now 2x the width of Column 2 */
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+/* Ensure the side-grid (Column 3) maintains its internal spacing */
+.side-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Cards */
+.card {
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    background: #000;
+}
+
+/* 2. Force the image to fill the container and not 'float' away */
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.card:hover img {
+    transform: scale(1.05);
+    opacity: 1;
+}
+
+.card-content {
+    position: absolute;
+    bottom: 0;
+    padding: 20px;
+    color: white;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    width: 100%;
+}
+
+.tag {
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.read-time {
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    opacity: 0.9;
+}
+
+.card h3 {
+    font-size: 1.1rem;
+    line-height: 1.3;
+}
+
+/* Bottom Grid Container */
+.bottom-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    /* Desktop default */
+    gap: 30px 20px;
+    margin-top: 40px;
+}
+
+/* The Individual Item Box */
+.list-item {
+    display: flex;
+    align-items: center;
+    /* Vertically centers circle with the text block */
+    justify-content: flex-start;
+    /* Forces content to stay left-aligned */
+    gap: 15px;
+    width: 100%;
+}
+
+/* The Circle Wrapper */
+.thumb-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    /* CRITICAL: Prevents the circle from squeezing or moving */
+}
+
+.thumb-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* The Text Container */
+
+.list-text {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    /* Ensures text never pushes the image */
+}
+
+.list-text h4 {
+    font-size: 0.9rem;
+    margin: 5px 0;
+    line-height: 1.2;
+}
+
+.list-tag {
+    font-size: 9px;
+    letter-spacing: 1px;
+    font-weight: bold;
+    color: #666;
+}
+
+/* Responsive adjustment: 
+   On medium screens, we stack them or go to 1:1 ratios */
+@media (max-width: 1100px) {
+    .main-grid {
+        grid-template-columns: 1.5fr 1fr;
+        /* Feature 1 stays larger, sidebar drops below */
+    }
+
+    .side-grid {
+        grid-column: span 2;
+        flex-direction: row;
+        /* Sidebar items sit side-by-side on tablet */
+        justify-content: space-around;
+    }
+}
+
+/* 3. The Responsive Fix for 768px */
+@media (max-width: 768px) {
+    .main-grid {
+        display: flex;
+        /* Using flex instead of grid for mobile is often more stable */
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    /* FEATURE 1: Explicitly force visibility */
+    .card.large-card {
+        min-height: 350px !important;
+        /* This forces the box to be 350px tall */
+        height: auto;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    /* Small cards on mobile */
+    .card.small-card {
+        min-height: 250px;
+    }
+}
+
+/*  */
+
+/* Fix for the 729px / Tablet break point */
+@media (max-width: 992px) {
+
+    .bottom-grid {
+        /* Drop to 2 columns (2 items per row) */
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px 20px;
+        /* Increased vertical gap for breathing room */
+        justify-items: center;
+        /* Centers the content of the grid cells */
+    }
+
+    .list-item {
+        /* This ensures the items themselves stay centered within their 50% width */
+        max-width: 300px;
+        margin: 0 auto;
+    }
+}
+
+/* --- Responsive Fix for 600px --- */
+@media (max-width: 600px) {
+    .bottom-grid {
+        grid-template-columns: 1fr;
+        /* Stacked list */
+        max-width: 400px;
+        /* Optional: keeps the list from stretching too wide */
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .list-item {
+        /* This ensures that even if the container is centered, 
+           the circle and text stay locked together on the left */
+        justify-content: flex-start;
+        padding-left: 10px;
+    }
+}
+
+/*       sec 5         */
+
+.hero-section {
+    position: relative;
+    height: 100vh;
+    height: 80vh;
+    width: 100%;
+    /* Replace with actual image path */
+    /* background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7)), 
+                url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa') center/cover no-repeat; */
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7)),
+        url('./images/sec5_Nasa_antena_img2.jpg') center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 10%;
+    color: white;
+}
+
+
+.content-container {
+    max-width: 800px;
+}
+
+.title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.description {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+    max-width: 800px;
+}
+
+.btn-link,
+.discover-link {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.arrow-icon-section5 {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ff3e3e;
+    /* NASA red accent */
+    color: white;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    margin-left: 10px;
+    font-size: 14px;
+}
+
+.btn-link:hover .arrow-icon-section5,
+.discover-link:hover .arrow-icon-section5 {
+    transform: translateX(5px);
+}
+
+.bottom-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 10%;
+    background-color: #f8f8f2;
+    /* Off-white bottom bar */
+    display: flex;
+    justify-content: flex-end;
+}
+
+.discover-link {
+    color: #111;
+}
+
+/* Responsive adjustments */
+
+@media (max-width: 768px) {
+    .hero-section {
+        /* Keep vertical centering */
+        justify-content: center;
+
+        /* Keep horizontal padding consistent */
+        padding: 0 10%;
+
+        /* Remove the top padding that was pushing it up */
+        padding-top: 0;
+    }
+
+    .description {
+        /* Optional: make text slightly smaller on mobile if needed, 
+           otherwise leave as is */
+        font-size: 1rem;
+    }
+}
+
+/*   sec 6  */
+
+/* General Reset */
+
+.mission-container {
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: #1a1a1a;
+}
+
+/* Grid Layout */
+.mission-grid {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    /* Allows wrapping on mobile */
+}
+
+/* Card Styling */
+.mission-card {
+    position: relative;
+    flex: 1;
+    min-width: 250px;
+    /* Ensures cards don't get too skinny */
+    height: 450px;
+    overflow: hidden;
+    text-decoration: none;
+    color: white;
+    transition: transform 0.3s ease;
+}
+
+.mission-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+/* Dark Gradient Overlay for text readability */
+.mission-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+}
+
+/* Text Content */
+.card-content-sec6 {
+    position: absolute;
+    bottom: 30px;
+    left: 20px;
+    right: 20px;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+
+.card-content-sec6 h3 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.2;
+    max-width: 80%;
+}
+
+/* Red Arrow Button */
+.arrow-btn {
+    background-color: #ff4d4d;
+    /* NASA Red accent */
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: background-color 0.3s ease;
+}
+
+/* Hover Effects */
+.mission-card:hover img {
+    transform: scale(1.05);
+}
+
+.mission-card:hover .arrow-btn {
+    background-color: #e60000;
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 768px) {
+    .mission-grid {
+        flex-direction: column;
+    }
+
+    .mission-card {
+        width: 100%;
+        height: 300px;
+    }
+}
+
+
+/*   sec 7  */
+
+
+.nasa-section {
+    width: 90%;
+    margin: auto;
+    margin-top: 70px;
+    display: flex;
+    justify-content: center;
+    /* border: 2px solid greenyellow; */
+}
+
+.sec7-container {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    /* Keeps items at the top */
+    /* border: 2px solid red; */
+}
+
+/* Text Side */
+.text-side {
+    flex: 1;
+    padding-right: 40px;
+    /* REMOVED padding-top: 40px; to allow text to start at the very top */
+    /* border: 2px solid red; */
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 50px;
+}
+
+.article-details h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.article-details p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #333;
+    margin-bottom: 30px;
+    max-width: 440px;
+}
+
+/* Right Side: Image Box */
+.image-side {
+    flex: 1.6;
+    align-self: flex-start;
+    /* Ensures the side only takes up as much height as its content */
+    /* border: 2px solid yellow; */
+}
+
+.image-bg-box {
+    /* REDUCED vertical padding to 30px to reduce total height */
+    padding: 30px 40px;
+    background-color: #fcf6e8;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.img-wrapper {
+    position: relative;
+    max-width: 600px;
+    width: 100%;
+    /* border: 2px solid greenyellow; */
+}
+
+.img-wrapper img {
+    width: 100%;
+    /* height: auto; */
+    height: 500px;
+    /* Ensures aspect ratio is maintained */
+    display: block;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+
+/* Position the download button slightly tighter to the corner */
+.dl-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: #4a58f0;
+    border: none;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    /* Ensures it stays above the padding */
+}
+
+.dl-btn:hover {
+    transform: scale(1.1);
+}
+
+.img-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 15px;
+    /* margin-top: 8px; */
+}
+
+/* Links & Arrows */
+.cta-link,
+.view-link {
+    text-decoration: none;
+    color: #000;
+    font-weight: 800;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.arrow-icon-sec7 {
+    width: 22px;
+    height: 22px;
+    background-color: #f03c31;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 10px;
+    font-size: 12px;
+}
+
+@media (max-width: 1320px) {
+    .dl-btn {
+        right: -5px;
+    }
+}
+
+@media (max-width: 992px) {
+
+    /* Make the sec7-container a column so they stack */
+    .sec7-container {
+        flex-direction: column;
+        align-items: flex-start;
+        /* Aligns both text and image-side to the left */
+        padding: 0;
+        /* Remove extra padding to use full width */
+    }
+
+    .text-side {
+        /* width: 100%;  */
+        width: 90%;
+        margin: auto;
+        /* Increase area to full width */
+        padding-right: 0;
+        margin-bottom: 30px;
+        /* border: 1px solid red; */
+    }
+
+    .image-side {
+        width: 95%;
+        /* margin-right: 50px; */
+        /* Image area matches text width */
+    }
+
+    .image-bg-box {
+        width: 100%;
+        /* Gold box fills the full available width */
+        justify-content: flex-start;
+        /* Alignment matches the text-side */
+        padding: 30px;
+        /* Consistent padding */
+    }
+
+    .img-wrapper {
+        max-width: 100%;
+        /* Image can grow to fill the width if needed */
+    }
+
+    h1 {
+        font-size: 38px;
+        /* Slightly smaller text for mobile screens */
+        margin-bottom: 30px;
+    }
+
+    .article-details p {
+        max-width: 100%;
+        /* Text spans the full width */
+    }
+
+    .dl-btn {
+        right: -15px;
+    }
+}
+
+@media (max-width: 780px) {
+    .image-side {
+        width: 90%;
+        margin-right: 70px;
+        /* margin: auto; */
+        /* Image area matches text width */
+    }
+}
+
+
+/*   sec 8 */
+
+.container-sec8 {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+/* Main Grid */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* Card Styling */
+.gallery-card {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.gallery-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Image Composite Layout */
+.image-composite {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 5px;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+}
+
+.image-composite img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.side-imgs {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 5px;
+}
+
+/* Typography for Info */
+.card-info {
+    margin-top: 15px;
+}
+
+.card-info h3 {
+    font-size: 1.1rem;
+    line-height: 1.4;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.card-info p {
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    color: #666;
+    text-transform: uppercase;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 992px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+}
+
+
+/*   sec 9 */
+
+.nasa-newsletter {
+    min-height: 80vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+        url('https://images.unsplash.com/photo-1464802686167-b939a6910659?auto=format&fit=crop&q=80&w=1600') no-repeat center center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    padding: 5% 10%;
+    margin: 30px 0px;
+    color: var(--white);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+.content-container-sec9 {
+    max-width: 600px;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    font-weight: 700;
+    margin-bottom: 2rem;
+}
+
+.description-sec9 {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    max-width: 500px;
+}
+
+.privacy-note {
+    font-size: 0.95rem;
+    margin-bottom: 2.5rem;
+}
+
+.privacy-note a {
+    color: var(--white);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--white);
+}
+
+.signup-btn {
+    background: transparent;
+    border: none;
+    color: var(--white);
+    font-size: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.2s ease;
+}
+
+.signup-btn:hover {
+    transform: translateX(5px);
+}
+
+.arrow-sec9 {
+    background-color: #f64137;
+    /* NASA Red */
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .nasa-newsletter {
+        padding: 10% 5%;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .signup-btn {
+        margin: 0 auto;
+    }
+}
+
+/*    sec 10 */
+
+.nasa-section {
+    background-color: #fdf5e6;
+    padding: 60px 20px;
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: center;
+}
+
+.container-sec10 {
+    max-width: 1200px;
+    display: flex;
+    gap: 50px;
+    align-items: flex-start;
+}
+
+/* Typography & Content */
+.content-box {
+    flex: 1;
+}
+
+.eyebrow {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+h1 {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin-bottom: 30px;
+    font-weight: 800;
+}
+
+.lead-text {
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.body-text {
+    font-size: 1.05rem;
+    color: #444;
+    margin-bottom: 30px;
+}
+
+.learn-more {
+    text-decoration: none;
+    color: #000;
+    font-weight: 800;
+    font-size: 1.3rem;
+    display: inline-flex;
+    align-items: center;
+    transition: transform 0.2s ease;
+}
+
+.learn-more:hover {
+    transform: translateX(5px);
+}
+
+.arrow-sec10 {
+    background-color: #f64137;
+    /* NASA Red */
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 10px;
+    font-size: 0.9rem;
+}
+
+/* Image & Caption */
+.image-box {
+    flex: 1;
+}
+
+.image-box img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.caption {
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.4;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .container-sec10 {
+        flex-direction: column;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    .image-box {
+        order: -1;
+        /* Puts image on top for mobile */
+    }
+}
+
+/*    sec 11 */
+
+
+.container-sec11 {
+    max-width: 1200px;
+    margin: 50px auto;
+    /* margin-top: 100px; */
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+
+/* The Grid */
+.topics-grid {
+    display: grid;
+    /* Creates 4 columns on desktop, shrinking to 1 on mobile */
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* Individual Card */
+.topic-card {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    /* Maintains the vertical rectangular shape */
+    overflow: hidden;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    display: flex;
+    align-items: flex-end;
+}
+
+.card-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 0.3s ease;
+    z-index: 1;
+}
+
+/* Dark overlay for text readability */
+.topic-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    z-index: 2;
+}
+
+.card-content-sec11 {
+    position: relative;
+    z-index: 3;
+    padding: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.card-content-sec11 h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+    max-width: 70%;
+}
+
+/* The Red Arrow Circle */
+.arrow-icon-sec11 {
+    background-color: #eb3c27;
+    /* NASA-ish red */
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.arrow-icon-sec11 svg {
+    width: 14px;
+    height: 14px;
+    fill: white;
+}
+
+/* Hover Interactions */
+.topic-card:hover .card-image {
+    transform: scale(1.05);
+}
+
+.topic-card:hover .arrow-icon-sec11 {
+    transform: translateX(5px);
+    background-color: #ff4d39;
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 600px) {
+    .topics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+}
+
+/*   footer sec */
+
+.nasa-footer {
+    background-color: #000;
+    color: #fff;
+    padding: 80px 4% 40px 4%;
+    /* Wide side padding for accuracy */
+}
+
+.footer-container {
+    max-width: 1400px;
+    /* Increased width to spread columns */
+    margin: 0 auto;
+}
+
+/* Flex layout to space everything across the page */
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 40px;
+    /* border: 1px solid turquoise; */
+}
+
+/* Brand Section */
+.brand-column {
+    flex: 0 1 350px;
+    /* Limits the width of the text block */
+}
+
+.nasa-logo {
+    width: 65px;
+    margin-bottom: 25px;
+}
+
+.agency-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.mission-text {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--text-gray);
+    margin-bottom: 25px;
+}
+
+.brand-links a {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.join-us-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.arrow-circle {
+    background-color: var(--nasa-red);
+    color: white;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+}
+
+/* Nav Columns */
+.nav-column {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 80px;
+    /* border: 1px solid red; */
+}
+
+.nav-column a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.05rem;
+    transition: color 0.2s;
+}
+
+.nav-column a:hover {
+    text-decoration: underline;
+}
+
+.live-tag {
+    border: 1px solid var(--nasa-red);
+    color: var(--nasa-red);
+    font-size: 0.65rem;
+    padding: 1px 4px;
+    border-radius: 2px;
+    vertical-align: middle;
+    margin-left: 5px;
+    font-weight: bold;
+}
+
+/* Social Column */
+.social-column {
+    margin-top: 60px;
+}
+
+.social-column h3 {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.social-icons a {
+    width: 38px;
+    height: 38px;
+    background-color: #212121;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-decoration: none;
+    font-size: 1rem;
+}
+
+.social-icons a:hover {
+    background-color: #333;
+}
+
+.social-footer-links a {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+}
+
+/* Divider */
+.divider {
+    border: 0;
+    border-top: 1px solid #333;
+    margin: 60px 0 30px 0;
+}
+
+/* Legal Links */
+.footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.footer-legal a {
+    color: var(--text-gray);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+/* Meta Info */
+.footer-meta {
+    display: flex;
+    gap: 40px;
+    color: #757575;
+    font-size: 0.85rem;
+}
+
+.footer-meta span {
+    color: var(--text-gray);
+    font-weight: 600;
+}
+
+/* Responsiveness for Smaller Screens */
+@media (max-width: 1024px) {
+    .footer-top {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-top {
+        flex-direction: column;
+    }
+
+    .footer-meta {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
